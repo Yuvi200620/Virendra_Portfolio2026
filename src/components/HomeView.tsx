@@ -89,10 +89,10 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               <div className="mt-5 border-t border-slate-800/90 pt-5">
                 <p className="text-base font-semibold text-slate-50">{PROFILE.fullName}</p>
                 <p className="mt-1 text-sm text-slate-300">
-                  Team Leader – Compliance &amp; OOH Operations · QX Global Group
+                  Team Leader – Compliance &amp; Out-of-Hours Operations · QX Global Group
                 </p>
                 <p className="mt-2 font-mono text-xs text-slate-400">
-                  Credentially · Adapt · Power Query · Power Pivot
+                  Credentially · Power Query · Power Pivot · Excel Dashboards
                 </p>
               </div>
             </div>
@@ -123,7 +123,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
             Core experience across four disciplines
           </h2>
           <p className="text-base leading-relaxed text-slate-400">
-            Proven delivery across customer support, client communications, operations, and compliance—ready for analyst, operations, and client-facing leadership roles.
+            Proven delivery across customer support, client communications, operations, and compliance—targeting Operations, Business Operations, Process Improvement, and Compliance Operations roles.
           </p>
         </div>
 
@@ -267,7 +267,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
             onClick={() => onNavigate('/about')}
             className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sky-400 transition-colors duration-150 hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>View all 18 core competencies</span>
+            <span>View all 20 core skills</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>

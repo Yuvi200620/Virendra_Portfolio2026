@@ -122,18 +122,16 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           </div>
         </div>
 
-        {/* Exact Official CV Document Format */}
+        {/* Exact Official Operations CV Document Format */}
         <div className="overflow-y-auto bg-white px-8 py-9 text-slate-900 sm:px-12 sm:py-11">
           {/* Centered Header mirroring attached PDF */}
           <div className="text-center">
-            <h3 className="text-2xl font-bold tracking-tight text-[#1E3A5F]">
+            <h3 className="text-2xl font-bold tracking-tight text-[#1E3A5F] uppercase">
               {PROFILE.fullName}
             </h3>
-            <p className="mt-1 text-sm font-bold text-slate-950">{PROFILE.headlineTitle}</p>
             <p className="mt-1.5 text-xs text-slate-700">
-              {PROFILE.location} | {PROFILE.phoneDisplay} | {PROFILE.email}
+              {PROFILE.location} | {PROFILE.phoneDisplay} | {PROFILE.email} | {PROFILE.linkedinDisplay}
             </p>
-            <p className="mt-0.5 text-xs text-slate-700">{PROFILE.linkedinDisplay}</p>
           </div>
 
           <section className="mt-6">
@@ -147,10 +145,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
           <section className="mt-5">
             <h4 className="border-b border-[#1E3A5F] pb-1 text-xs font-bold tracking-wide text-[#1E3A5F] uppercase">
-              Core Competencies
+              Core Skills
             </h4>
             <p className="mt-2.5 text-xs leading-relaxed text-slate-800 sm:text-[13px]">
-              {COMPETENCIES.map((item) => item.name).join(' • ')}
+              {COMPETENCIES.map((item) => item.name).join(' | ')}
             </p>
           </section>
 
@@ -182,7 +180,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <div className="mt-2.5 space-y-1 text-xs text-slate-800 sm:text-[13px]">
               {EDUCATION.map((edu) => (
                 <p key={edu.degree}>
-                  {edu.degree}, {edu.institution}, {edu.location} ({edu.year})
+                  {edu.degree}, {edu.institution}, {edu.location} | {edu.year}
                 </p>
               ))}
             </div>
@@ -190,15 +188,15 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
           <section className="mt-5">
             <h4 className="border-b border-[#1E3A5F] pb-1 text-xs font-bold tracking-wide text-[#1E3A5F] uppercase">
-              Certifications &amp; Courses
+              Certifications and Courses
             </h4>
-            <div className="mt-2.5 space-y-1 text-xs text-slate-800 sm:text-[13px]">
+            <ul className="mt-2.5 list-disc space-y-1 pl-5 text-xs text-slate-800 sm:text-[13px]">
               {CERTIFICATIONS.map((cert) => (
-                <p key={cert.title}>
-                  {cert.title}, {cert.issuer} ({cert.year})
-                </p>
+                <li key={cert.title}>
+                  {cert.title}, {cert.issuer} | {cert.year}
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
 
           <section className="mt-5">

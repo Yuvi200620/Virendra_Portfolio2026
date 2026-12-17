@@ -69,8 +69,8 @@ export interface LanguageItem {
 
 export const PROFILE = {
   fullName: 'Virendra Basiya',
-  headlineTitle: 'Operations, Compliance & Client Services Team Leader',
-  location: 'Amreli, Gujarat 365601, India',
+  headlineTitle: 'Operations, Compliance & Process Improvement Leader',
+  location: 'Amreli, Gujarat, India',
   shortLocation: 'Amreli, Gujarat, India',
   phoneDisplay: '+91 9558173385',
   phoneHref: 'tel:+919558173385',
@@ -79,16 +79,16 @@ export const PROFILE = {
   linkedinDisplay: 'linkedin.com/in/virendra-basiya-a077ba138',
   linkedinHref: 'https://www.linkedin.com/in/virendra-basiya-a077ba138',
   avatarPath: '/assets/aistudio/Screenshot_20261215-224439_LinkedIn_31ad87f2.png',
-  cvPdfPath: '/assets/aistudio/Virendra_Basiya_CV__1__0a218cb7.pdf',
-  cvDownloadFilename: 'Virendra_Basiya_CV.pdf',
-  heroKicker: 'Customer Support · Client Communications · Operations · Compliance',
-  heroHeadline: 'Operations, compliance, and client delivery built on accuracy.',
+  cvPdfPath: '/assets/aistudio/Virendra_Operations_CV_981b606f.pdf',
+  cvDownloadFilename: 'Virendra_Operations_CV.pdf',
+  heroKicker: 'Operations · Business Operations · Process Improvement · Compliance Operations',
+  heroHeadline: 'Operations, compliance, and process improvement built on accuracy.',
   heroLead:
-    'Operations and compliance professional with 15+ years of experience across customer support, client communications, document verification, SLA and KPI performance, and team leadership. Leading a 5–6 member operations team at QX Global Group and bringing advanced Excel (Power Query, Power Pivot, and Pivot Tables) reporting to data-driven operations.',
+    'Operations, Compliance and Process Improvement professional with 15+ years of experience across operations management, compliance documentation, audit support, customer service, and team leadership. Leading a five-member team supporting UK healthcare operations and raising working-clinician compliance from 15% to 80% in two months.',
   professionalSummary:
-    'Operations and compliance professional with 15+ years of experience in client services, document verification, SLA and KPI performance, and team leadership. Leads a team of 5–6 across document control, audit readiness, and daily delivery targets. Builds advanced Excel reporting that gives management clear visibility of pending work and individual performance. Experienced in cross-functional coordination, escalation management, and standardised process delivery. Seeking an Analyst role to apply operational accuracy, timeline discipline, and reporting skills to data-driven operations.',
+    'Operations, Compliance and Process Improvement professional with 15+ years of experience across operations management, compliance documentation, audit support, customer service and team leadership. Currently leads a five-member team supporting UK healthcare operations, with experience in KPI and SLA delivery, process controls, reporting, stakeholder coordination and staff training. Raised working-clinician compliance from 15% to 80% in two months through backlog recovery and structured follow-ups. Skilled in Excel-based reporting, data validation and day-to-day process management. Interested in Operations, Business Operations, Process Improvement and Compliance Operations roles across industries.',
   targetOpportunityNote:
-    'Targeting Analyst, Operations, Compliance, Customer Support, and Client Services opportunities where operational accuracy, timeline discipline, stakeholder communication, and structured reporting drive measurable performance.',
+    'Interested in Operations, Business Operations, Process Improvement, and Compliance Operations roles across industries—applying 15+ years of customer support, client communications, operational delivery, and compliance expertise.',
 } as const;
 
 export const KEY_METRICS: MetricItem[] = [
@@ -98,19 +98,19 @@ export const KEY_METRICS: MetricItem[] = [
     context: 'UK healthcare, finance & retail',
   },
   {
+    value: '15% → 80%',
+    label: 'Compliance Recovery',
+    context: 'Working-clinician compliance in 2 mos',
+  },
+  {
     value: '~40%',
     label: 'Faster Reporting',
-    context: 'Automated Excel productivity tracker',
+    context: 'Excel tracker saving 30–60 min/wk',
   },
   {
-    value: '5–6',
-    label: 'Specialists Led',
-    context: 'Daily KPI, SLA & audit targets',
-  },
-  {
-    value: '30–60 min',
-    label: 'Saved Weekly',
-    context: 'Reclaimed weekly per manager',
+    value: '5-member',
+    label: 'Operations Team Led',
+    context: 'KPI, SLA & 3-year client audit delivery',
   },
 ];
 
@@ -119,58 +119,58 @@ export const VALUE_PILLARS: PillarItem[] = [
     index: '01',
     title: 'Customer Support',
     summary:
-      'Hands-on track record supporting high-volume customers, resolving escalations calmly, and reconciling customer records across lending, foreign exchange, money transfer, and supervised checkout teams.',
-    evidence: '15 checkout staff supervised · Lending, FX & money transfer reconciliation',
+      'Hands-on track record supporting customers, resolving service issues, and reconciling record discrepancies across lending, foreign exchange, money transfer, and supervised checkout operations.',
+    evidence: '15-member checkout team · Lending, FX & money transfer reconciliation',
   },
   {
     index: '02',
     title: 'Client Communications',
     summary:
-      'Clear, responsive stakeholder coordination across UK healthcare clients, internal staffing teams, and external auditors—resolving cross-team dependencies before service levels are affected.',
-    evidence: 'Primary contact for external auditors · UK client & internal alignment',
+      'Clear stakeholder coordination across UK healthcare clients, internal teams, and external auditors—preventing service delays and acting as primary contact during audit reviews.',
+    evidence: 'Primary contact for auditors · Cross-team & UK client coordination',
   },
   {
     index: '03',
     title: 'Operations',
     summary:
-      'Lead 5–6 operations staff against daily productivity, KPI, and SLA targets while authoring SOPs and building Excel Power Query, Power Pivot, and Pivot Table dashboards that surface pending work and team output.',
+      'Lead a five-member team on daily workload, KPI/SLA delivery, workload planning, SOP updates, staff training, and Excel Power Query & Power Pivot reporting dashboards.',
     evidence: '~40% faster report prep · 30–60 min saved weekly per manager',
   },
   {
     index: '04',
     title: 'Compliance',
     summary:
-      'Own document verification, audit preparation, and expiry tracking to closure in Credentially and Adapt, alongside lending document verification and six monthly branch security audits.',
-    evidence: 'Audit-ready clinician records · 6 monthly security audits completed',
+      'Raised working-clinician compliance from 15% to 80% in two months via backlog recovery, supported three years of successful client audits, and completed six-monthly security audits.',
+    evidence: '15% → 80% compliance in 2 mos · Credentially expiry & risk escalation',
   },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'qx-team-leader',
-    role: 'Team Leader – Compliance & Out-of-Hours Operations',
+    role: 'Team Leader – Compliance and Out-of-Hours Operations',
     company: 'QX Global Group',
     period: 'Aug 2019 – Present',
     durationLabel: '7+ yrs',
     locationContext: 'UK Healthcare Operations',
     domain: 'compliance-operations',
     domainLabel: 'Compliance & Operations',
-    headlineMetric: '~40% faster reporting · Team of 5–6',
+    headlineMetric: '15% → 80% compliance · ~40% faster reporting',
     summary:
-      'Leading compliance verification, out-of-hours continuity, management dashboarding, and SOP standardization for UK healthcare clients.',
+      'Leading a five-member team supporting UK healthcare clients across daily workload, KPI/SLA delivery, backlog recovery, audit support, management dashboarding, and SOP governance.',
     highlights: [
-      'Led a team of 5–6 operations staff to meet daily productivity, KPI, and SLA targets for UK healthcare clients.',
-      'Reduced report preparation time by approximately 40% by designing an automated Excel productivity tracker with month, year, and officer filters, saving managers 30–60 minutes each week.',
-      'Delivered audit-ready records by owning document verification and audit preparation for clinician compliance files.',
-      'Maintained accurate clinician records in Credentially and Adapt, covering candidate-uploaded documents, employment history, and booking data.',
-      'Prevented compliance lapses by running expiry and compliance performance reports in Credentially and tracking every follow-up to closure.',
-      'Built real-time management dashboards on a Power Pivot data model, giving leadership visibility of pending work, SLA status, and individual performance.',
-      'Standardised team workflows by authoring and updating SOPs as client requirements changed.',
-      'Resolved cross-team issues before they affected service levels by coordinating with internal teams and client stakeholders.',
-      'Trained new and existing staff on process accuracy, quality, and productivity standards, building consistent delivery across the team.',
-      'Addressed staff discipline issues promptly to protect team performance and service quality.',
+      'Led a five-member team supporting UK healthcare clients, managing daily workload, service quality, productivity and KPI/SLA delivery.',
+      'Raised working-clinician compliance from 15% to 80% in two months by clearing the backlog, prioritising overdue cases and following up with clinicians.',
+      'Maintained KPI performance and supported successful client audits over the preceding three years.',
+      'Managed additional audit support, temporary operational coverage and system migration activities while coordinating the return to core compliance maintenance work.',
+      'Reduced report preparation time by approximately 40% by building an Excel productivity tracker with month, year and officer filters, saving managers 30–60 minutes each week.',
+      'Built management dashboards using a Power Pivot data model to show pending work, SLA status and individual performance.',
+      'Tracked document expiry and compliance gaps through Credentially reports, following up outstanding items and escalating risks.',
+      'Updated team SOPs as client requirements changed, helping maintain consistent work practices and process accuracy.',
+      'Coordinated with internal teams and client stakeholders to resolve operational issues and prevent service delays.',
+      'Trained new and existing employees on process steps, quality checks and productivity expectations.',
     ],
-    systems: ['Credentially', 'Adapt', 'Excel Power Pivot', 'Power Query', 'SOP Governance'],
+    systems: ['Credentially', 'Excel Power Pivot', 'Power Query', 'SOP Governance', 'System Migration'],
   },
   {
     id: 'eximious-senior-consultant',
@@ -181,16 +181,15 @@ export const EXPERIENCES: ExperienceItem[] = [
     locationContext: 'UK Private Nursing Homes & NHS',
     domain: 'recruitment',
     domainLabel: 'Healthcare Recruitment',
-    headlineMetric: '4 candidates sourced weekly',
+    headlineMetric: '4 healthcare candidates sourced weekly',
     summary:
-      'Owned full-cycle healthcare candidate sourcing and placement alignment for private nursing homes and NHS staffing requirements.',
+      'Managed full-cycle healthcare recruitment for nurses and healthcare assistants across private nursing home and NHS vacancies.',
     highlights: [
-      'Sourced an average of four healthcare candidates weekly for private nursing home and NHS vacancies.',
-      'Managed full recruitment cycles for nurses and healthcare assistants, from candidate sourcing through to placement.',
-      'Matched client requirements with candidate availability to keep healthcare staffing aligned with demand.',
-      'Contributed to revenue by consistently delivering qualified healthcare professionals to client needs.',
+      'Managed recruitment activities for nurses and healthcare assistants, from candidate sourcing through placement.',
+      'Sourced an average of four healthcare candidates each week for private nursing home and NHS vacancies.',
+      'Matched candidate availability and experience with client requirements to support timely staffing.',
     ],
-    systems: ['Full-Cycle Recruitment', 'NHS & Nursing Home Staffing', 'Placement Matching'],
+    systems: ['Full-Cycle Recruitment', 'NHS & Nursing Home Staffing', 'Candidate Matching'],
   },
   {
     id: 'qx-compliance-officer',
@@ -201,15 +200,15 @@ export const EXPERIENCES: ExperienceItem[] = [
     locationContext: 'UK Healthcare Compliance',
     domain: 'compliance-operations',
     domainLabel: 'Compliance & Operations',
-    headlineMetric: 'Audit-ready doctor & nurse files',
+    headlineMetric: 'Audit-ready nurse & doctor records',
     summary:
-      'Verified regulatory compliance documentation for nurses and doctors and coordinated rapid gap resolution ahead of placement deadlines.',
+      'Maintained organised compliance records for nurses and doctors and coordinated with recruitment teams to close documentation gaps before placement deadlines.',
     highlights: [
-      'Maintained compliance documentation control for nurse and doctor records, keeping files complete, organised, and review-ready.',
-      'Verified records against regulatory and audit requirements, reducing documentation gaps before submission.',
-      'Coordinated with staffing teams to resolve missing information and complete placement records on time.',
+      'Maintained compliance records for nurses and doctors, keeping documentation organised and ready for review.',
+      'Checked candidate records against client, regulatory and audit requirements and followed up documentation gaps.',
+      'Worked with recruitment teams to obtain missing information and complete placement records on time.',
     ],
-    systems: ['Regulatory Verification', 'Document Control', 'Placement Readiness'],
+    systems: ['Regulatory Verification', 'Document Control', 'Audit Readiness'],
   },
   {
     id: 'money-shop-csr',
@@ -220,14 +219,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     locationContext: 'UK Financial Services',
     domain: 'finance-retail',
     domainLabel: 'Finance & Retail Operations',
-    headlineMetric: '6 monthly security audits · Primary auditor contact',
+    headlineMetric: 'Six-monthly security audits · Primary auditor contact',
     summary:
-      'Managed lending document verification, multi-service customer reconciliation, and monthly security audits in regulated UK branch finance.',
+      'Executed six-monthly security audits, verified lending documentation, coordinated auditor requests, and reconciled customer records across regulated branch services.',
     highlights: [
-      'Completed six monthly security audits by reviewing controls and documenting findings for follow-up.',
-      'Verified lending documents against approval requirements, supporting compliant and accurate processing.',
-      'Maintained customer records across lending, foreign exchange, and money transfer services, reconciling discrepancies to keep records accurate.',
-      'Acted as primary contact for auditors, coordinating requests and supplying supporting records during reviews.',
+      'Completed six-monthly security audits by checking controls and recording findings for follow-up.',
+      'Verified lending documents against approval requirements to support accurate processing.',
+      'Coordinated audit requests and provided supporting records as the primary contact for auditors.',
+      'Reconciled customer record discrepancies across lending, foreign exchange and money transfer services.',
     ],
     systems: ['Security Audits', 'Lending Compliance', 'FX & Money Transfer Reconciliation'],
   },
@@ -240,15 +239,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     locationContext: 'UK Retail Operations',
     domain: 'finance-retail',
     domainLabel: 'Finance & Retail Operations',
-    headlineMetric: '15 staff supervised · 12 daily till reconciliations',
+    headlineMetric: '15-member checkout team · 12 daily tills',
     summary:
-      'Supervised front-line checkout operations, peak-hour scheduling, daily cash reconciliations, and end-of-day management handovers.',
+      'Supervised a 15-member checkout team, planned rotas and peak-hour coverage, reconciled 12 daily tills, and prepared end-of-day cash reports.',
     highlights: [
-      'Supervised a checkout team of 15, maintaining service standards through rota planning and peak-hour coverage.',
-      'Completed daily till reconciliations for 12 tills, supporting accurate cash reporting.',
-      'Prepared end-of-day cash reports and handover records for management review.',
+      'Supervised a 15-member checkout team, planned rotas and arranged peak-hour coverage to maintain service standards.',
+      'Reconciled daily transactions across 12 tills and prepared end-of-day cash reports for management.',
     ],
-    systems: ['Rota Planning', 'Daily Cash Reconciliation', 'End-of-Day Reporting'],
+    systems: ['Rota Planning', '12-Till Cash Reconciliation', 'End-of-Day Reporting'],
   },
 ];
 
@@ -269,112 +267,124 @@ export const REPORTING_CASE_STUDY = {
 
 export const COMPETENCIES: CompetencyItem[] = [
   {
-    name: 'Client Services & Client Management',
+    name: 'Operations Management',
     category: 'operations-client',
     categoryLabel: 'Operations & Client Services',
-    detail: 'Partnering directly with UK healthcare stakeholders to sustain service levels and resolve delivery priorities.',
-  },
-  {
-    name: 'Backend Operations',
-    category: 'operations-client',
-    categoryLabel: 'Operations & Client Services',
-    detail: 'Running structured daily back-office workflows, document control, and out-of-hours operational continuity.',
-  },
-  {
-    name: 'Placement Management',
-    category: 'operations-client',
-    categoryLabel: 'Operations & Client Services',
-    detail: 'Ensuring clinician records, bookings, and candidate readiness align with tight placement timelines.',
-  },
-  {
-    name: 'Cross-functional Coordination',
-    category: 'operations-client',
-    categoryLabel: 'Operations & Client Services',
-    detail: 'Connecting recruitment, compliance, and client teams to clear bottlenecks before SLAs are impacted.',
-  },
-  {
-    name: 'Stakeholder Communication',
-    category: 'operations-client',
-    categoryLabel: 'Operations & Client Services',
-    detail: 'Delivering clear operational updates, audit responses, and performance summaries to leadership and auditors.',
-  },
-  {
-    name: 'Document Verification',
-    category: 'compliance-governance',
-    categoryLabel: 'Compliance & Governance',
-    detail: 'Verifying clinician, employment, and lending documentation thoroughly against regulatory criteria.',
-  },
-  {
-    name: 'Compliance Monitoring',
-    category: 'compliance-governance',
-    categoryLabel: 'Compliance & Governance',
-    detail: 'Running Credentially expiry and compliance performance reports and driving follow-ups to closure.',
-  },
-  {
-    name: 'Audit Preparation',
-    category: 'compliance-governance',
-    categoryLabel: 'Compliance & Governance',
-    detail: 'Owning audit readiness for healthcare files and acting as primary point of contact during reviews.',
-  },
-  {
-    name: 'Data Validation',
-    category: 'compliance-governance',
-    categoryLabel: 'Compliance & Governance',
-    detail: 'Reconciling records across Credentially, Adapt, and financial ledgers to eliminate discrepancies.',
-  },
-  {
-    name: 'Attention to Detail',
-    category: 'compliance-governance',
-    categoryLabel: 'Compliance & Governance',
-    detail: 'Catching documentation gaps, expiry risks, and reconciliation variances prior to submission.',
-  },
-  {
-    name: 'Excel (Power Query, Power Pivot, XLOOKUP, Pivot Tables)',
-    category: 'analytics-tools',
-    categoryLabel: 'Analytics & Tools',
-    detail: 'Building relational data models and automated trackers with dynamic month, year, and officer slicers.',
-  },
-  {
-    name: 'Management Reporting',
-    category: 'analytics-tools',
-    categoryLabel: 'Analytics & Tools',
-    detail: 'Translating operational logs into real-time executive views of pending queues and individual output.',
-  },
-  {
-    name: 'SLA & KPI Tracking',
-    category: 'analytics-tools',
-    categoryLabel: 'Analytics & Tools',
-    detail: 'Monitoring daily throughput, turnaround discipline, and compliance benchmarks across team rosters.',
-  },
-  {
-    name: 'Data Cleaning',
-    category: 'analytics-tools',
-    categoryLabel: 'Analytics & Tools',
-    detail: 'Standardising inconsistent exports and operational tables into reliable, analysis-ready datasets.',
+    detail: 'Managing daily workload, service quality, process controls, and day-to-day operational delivery.',
   },
   {
     name: 'Team Leadership',
     category: 'leadership-process',
     categoryLabel: 'Leadership & Process',
-    detail: 'Leading 5–6 operations staff (and up to 15 in prior retail supervision) with clear accountability and coaching.',
-  },
-  {
-    name: 'SOP Development',
-    category: 'leadership-process',
-    categoryLabel: 'Leadership & Process',
-    detail: 'Authoring and revising standard operating procedures whenever client or regulatory rules shift.',
+    detail: 'Leading a five-member operations team (and 15-member retail checkout team previously) with clear accountability.',
   },
   {
     name: 'Process Improvement',
     category: 'leadership-process',
     categoryLabel: 'Leadership & Process',
-    detail: 'Eliminating repetitive manual tracking through structured automation, cutting prep time by ~40%.',
+    detail: 'Executing backlog recovery (15% to 80% compliance in two months) and cutting report prep time by ~40%.',
   },
   {
-    name: 'Escalation Management',
+    name: 'Compliance Monitoring',
+    category: 'compliance-governance',
+    categoryLabel: 'Compliance & Governance',
+    detail: 'Tracking document expiry and compliance gaps through Credentially reports and escalating risks.',
+  },
+  {
+    name: 'Audit Support',
+    category: 'compliance-governance',
+    categoryLabel: 'Compliance & Governance',
+    detail: 'Supporting successful client audits over three consecutive years and acting as primary contact for auditors.',
+  },
+  {
+    name: 'KPI and SLA Management',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Maintaining KPI performance, turnaround discipline, and SLA delivery across UK healthcare workflows.',
+  },
+  {
+    name: 'Workload Planning',
+    category: 'operations-client',
+    categoryLabel: 'Operations & Client Services',
+    detail: 'Prioritising overdue cases, temporary operational coverage, rotas, and peak-hour team allocation.',
+  },
+  {
+    name: 'Risk Identification',
+    category: 'compliance-governance',
+    categoryLabel: 'Compliance & Governance',
+    detail: 'Spotting compliance gaps, expiring documents, and control findings early before service delays occur.',
+  },
+  {
+    name: 'Data Validation',
+    category: 'compliance-governance',
+    categoryLabel: 'Compliance & Governance',
+    detail: 'Checking candidate, lending, and financial records against regulatory and audit requirements.',
+  },
+  {
+    name: 'Management Reporting',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Delivering clear visibility of pending work, SLA status, end-of-day cash reports, and individual output.',
+  },
+  {
+    name: 'Excel Dashboards',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Building automated Excel trackers and dashboards with month, year, and officer filters.',
+  },
+  {
+    name: 'Stakeholder Communication',
+    category: 'operations-client',
+    categoryLabel: 'Operations & Client Services',
+    detail: 'Coordinating with internal teams, UK client stakeholders, clinicians, and auditors to prevent delays.',
+  },
+  {
+    name: 'SOP Development',
     category: 'leadership-process',
     categoryLabel: 'Leadership & Process',
-    detail: 'Resolving cross-team issues and staff performance concerns promptly to safeguard service quality.',
+    detail: 'Updating team SOPs as client requirements evolve to maintain consistent work practices and accuracy.',
+  },
+  {
+    name: 'Staff Training',
+    category: 'leadership-process',
+    categoryLabel: 'Leadership & Process',
+    detail: 'Training new and existing employees on process steps, quality checks, and productivity expectations.',
+  },
+  {
+    name: 'Microsoft Excel',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Applying advanced Excel automation and data modeling to streamline day-to-day operational reporting.',
+  },
+  {
+    name: 'Power Query',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Transforming and cleaning recurring compliance and productivity exports into structured datasets.',
+  },
+  {
+    name: 'Power Pivot',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Designing relational Power Pivot data models to power real-time management dashboards.',
+  },
+  {
+    name: 'XLOOKUP',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Cross-referencing clinician compliance records, expiry dates, and officer queues accurately.',
+  },
+  {
+    name: 'Pivot Tables',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Summarising weekly KPIs, backlog clearance, and team productivity across multi-dimensional slicers.',
+  },
+  {
+    name: 'Power BI (Foundational)',
+    category: 'analytics-tools',
+    categoryLabel: 'Analytics & Tools',
+    detail: 'Foundational business intelligence modeling and reporting skills from Maven Analytics (Udemy, 2025).',
   },
 ];
 
@@ -389,16 +399,16 @@ export const EDUCATION: EducationItem[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    title: 'Generative AI & LLM Practical Workshop',
+    title: 'Generative AI and LLM Practical Workshop',
     issuer: 'Outskill',
     year: '2026',
     focus: 'Practical workflow automation and applied LLM productivity techniques',
   },
   {
     title: 'MS Power BI Desktop for Business Intelligence',
-    issuer: 'Maven Analytics via Udemy',
+    issuer: 'Maven Analytics (Udemy)',
     year: '2025',
-    focus: 'Data modeling, interactive business intelligence dashboards, and executive reporting',
+    focus: 'Foundational Power BI data modeling and business intelligence reporting',
   },
 ];
 

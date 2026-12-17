@@ -38,12 +38,12 @@ test('filterExperiences filters by domain and keyword search accurately', () => 
   assert.equal(filterExperiences(EXPERIENCES, 'all', 'nonexistent-keyword-xyz').length, 0);
 });
 
-test('filterCompetencies returns all 18 CV competencies or filters by category', () => {
-  assert.equal(filterCompetencies(COMPETENCIES, 'all').length, 18);
+test('filterCompetencies returns all 20 CV core skills or filters by category', () => {
+  assert.equal(filterCompetencies(COMPETENCIES, 'all').length, 20);
   const analytics = filterCompetencies(COMPETENCIES, 'analytics-tools');
-  assert.equal(analytics.length, 4);
-  assert.ok(analytics.some((item) => item.name.includes('Power Pivot')));
-  assert.ok(analytics.some((item) => item.name.includes('Management Reporting')));
+  assert.equal(analytics.length, 9);
+  assert.ok(analytics.some((item) => item.name === 'Power Pivot'));
+  assert.ok(analytics.some((item) => item.name === 'Power BI (Foundational)'));
 });
 
 test('validateInquiryForm rejects invalid input and accepts complete messages', () => {
@@ -64,32 +64,33 @@ test('validateInquiryForm rejects invalid input and accepts complete messages', 
     email: 'amina@company.example.com',
     organization: 'Operations Team',
     topic: 'Role Opportunity',
-    message: 'We would like to schedule a conversation regarding the Operations Analyst role.',
+    message: 'We would like to schedule a conversation regarding the Business Operations role.',
   });
   assert.equal(validResult.valid, true);
   assert.deepEqual(validResult.errors, {});
 });
 
-test('buildMailtoInquiryUrl and formatPlainTextResume match attached CV PDF details', () => {
+test('buildMailtoInquiryUrl and formatPlainTextResume match attached Operations CV PDF details', () => {
   const mailto = buildMailtoInquiryUrl({
     name: 'Amina Hassan',
     email: 'amina@company.example.com',
     organization: 'Operations Team',
     topic: 'Role Opportunity',
-    message: 'Looking forward to discussing operations, compliance, and client services.',
+    message: 'Looking forward to discussing operations, compliance, and process improvement.',
   });
   assert.ok(mailto.startsWith('mailto:vhbasiya1217@gmail.com?subject='));
   assert.ok(mailto.includes('Operations'));
 
   const plainResume = formatPlainTextResume();
   assert.ok(plainResume.includes('VIRENDRA BASIYA'));
-  assert.ok(plainResume.includes('data-driven operations'));
-  assert.ok(!plainResume.includes('Bayzat'));
+  assert.ok(plainResume.includes('15% to 80% in two months'));
+  assert.ok(plainResume.includes('CORE SKILLS'));
+  assert.ok(plainResume.includes('Power BI (Foundational)'));
   assert.ok(plainResume.includes('Aug 2019 – Present'));
-  assert.ok(plainResume.includes('CERTIFICATIONS & COURSES'));
-  assert.ok(plainResume.includes('Generative AI & LLM Practical Workshop, Outskill (2026)'));
+  assert.ok(plainResume.includes('CERTIFICATIONS AND COURSES'));
+  assert.ok(plainResume.includes('Generative AI and LLM Practical Workshop, Outskill | 2026'));
   assert.ok(
-    plainResume.includes('MS Power BI Desktop for Business Intelligence, Maven Analytics via Udemy (2025)')
+    plainResume.includes('MS Power BI Desktop for Business Intelligence, Maven Analytics (Udemy) | 2025')
   );
   assert.ok(plainResume.includes('+91 9558173385'));
 });

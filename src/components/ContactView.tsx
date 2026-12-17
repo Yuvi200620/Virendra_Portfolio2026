@@ -11,15 +11,15 @@ const INITIAL_FORM: InquiryFormValues = {
   name: '',
   email: '',
   organization: '',
-  topic: 'Analyst / Data-Driven Operations Role',
+  topic: 'Operations & Business Operations Role',
   message: '',
 };
 
 const TOPIC_OPTIONS = [
-  'Analyst / Data-Driven Operations Role',
-  'Operations & Team Leadership',
-  'Compliance & Audit Governance',
-  'Customer Support & Client Services',
+  'Operations & Business Operations Role',
+  'Process Improvement & Compliance Operations',
+  'Team Leadership & Audit Support',
+  'Customer Support & Stakeholder Communication',
   'Excel / Power Pivot Reporting',
 ];
 
@@ -81,7 +81,7 @@ export function ContactView() {
           Let&apos;s connect
         </h1>
         <p className="text-base leading-relaxed text-slate-300">
-          Open to discussing data-driven analyst roles, operations and compliance leadership, customer support management, client communications, or Excel (Power Query, Power Pivot &amp; Pivot Tables) reporting.
+          Open to discussing Operations, Business Operations, Process Improvement, and Compliance Operations roles—as well as customer support, client communications, audit support, and Excel-based reporting.
         </p>
       </section>
 

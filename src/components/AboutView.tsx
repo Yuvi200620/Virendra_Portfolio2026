@@ -11,7 +11,7 @@ import {
 import { filterCompetencies } from '../utils/portfolioLogic';
 
 const COMPETENCY_TABS: { id: CompetencyCategory; label: string }[] = [
-  { id: 'all', label: 'All (18)' },
+  { id: 'all', label: 'All (20)' },
   { id: 'operations-client', label: 'Operations & Client' },
   { id: 'compliance-governance', label: 'Compliance & Audit' },
   { id: 'analytics-tools', label: 'Analytics & Tools' },
@@ -46,7 +46,7 @@ export function AboutView() {
         <div className="space-y-5 text-base leading-relaxed text-slate-300 lg:col-span-7">
           <p>{PROFILE.professionalSummary}</p>
           <p>
-            Beginning on the front line of UK retail operations at Sainsbury&apos;s PLC and regulated branch finance at The Money Shop built a foundation in daily reconciliations, security audits, and customer accountability. Moving into UK healthcare recruitment and compliance leadership at QX Global Group expanded that discipline into Credentially and Adapt governance, out-of-hours continuity, and Power Pivot management reporting.
+            Beginning on the front line of UK retail operations at Sainsbury&apos;s PLC and regulated branch finance at The Money Shop built a foundation in daily cash reconciliations, six-monthly security audits, and customer service. Moving into UK healthcare compliance and operations leadership at QX Global Group expanded that discipline into Credentially governance, backlog recovery (raising working-clinician compliance from 15% to 80% in two months), system migration coordination, and Power Pivot management reporting.
           </p>
           <div className="space-y-3 border-t border-slate-800/90 pt-5 text-sm text-slate-300">
             <p className="font-semibold text-slate-100">Highlighted Experience Areas</p>
@@ -68,15 +68,15 @@ export function AboutView() {
         </div>
       </section>
 
-      {/* Interactive Core Competencies Matrix */}
+      {/* Interactive Core Skills Matrix */}
       <section aria-labelledby="competencies-heading" className="space-y-6 border-t border-slate-800/80 pt-14">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="space-y-2">
             <h2 id="competencies-heading" className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
-              Core competencies
+              Core skills
             </h2>
             <p className="text-sm text-slate-400">
-              18 operational, compliance, client services, analytical, and leadership disciplines applied across daily delivery.
+              20 operational, compliance, process improvement, reporting, and leadership skills from my Operations CV.
             </p>
           </div>
 
