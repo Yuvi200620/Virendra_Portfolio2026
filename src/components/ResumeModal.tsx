@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, Copy, Download, Printer, X } from 'lucide-react';
 import {
   CERTIFICATIONS,
-  COMPETENCIES,
+  CORE_CV_SKILLS,
   EDUCATION,
   EXPERIENCES,
   LANGUAGES,
@@ -130,7 +130,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               {PROFILE.fullName}
             </h3>
             <p className="mt-1.5 text-xs text-slate-700">
-              {PROFILE.location} | {PROFILE.phoneDisplay} | {PROFILE.email} | {PROFILE.linkedinDisplay}
+              {PROFILE.location} | {PROFILE.linkedinDisplay} | Full contact details included in downloadable PDF CV
             </p>
           </div>
 
@@ -148,7 +148,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               Core Skills
             </h4>
             <p className="mt-2.5 text-xs leading-relaxed text-slate-800 sm:text-[13px]">
-              {COMPETENCIES.map((item) => item.name).join(' | ')}
+              {CORE_CV_SKILLS.join(' | ')}
             </p>
           </section>
 

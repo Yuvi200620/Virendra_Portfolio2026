@@ -22,28 +22,30 @@ export function HomeView({ onNavigate }: HomeViewProps) {
   return (
     <div className="space-y-24 pb-24">
       {/* Split Hero Section */}
-      <section aria-labelledby="hero-heading" className="pt-8 md:pt-18">
+      <section aria-labelledby="hero-heading" className="pt-8 md:pt-14">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Editorial Typographic Hierarchy */}
           <div className="flex flex-col justify-between lg:col-span-7">
-            <div className="space-y-5 sm:space-y-6">
+            <div className="space-y-5">
               <p className="text-sm font-medium text-sky-400">
                 {PROFILE.heroKicker}
               </p>
 
               <h1
                 id="hero-heading"
-                className="max-w-2xl text-[2.2rem] font-bold leading-[1.08] tracking-tight text-slate-50 sm:text-5xl lg:text-[3.35rem]"
+                className="max-w-2xl text-[2.1rem] font-bold leading-[1.08] tracking-tight text-slate-50 sm:text-5xl lg:text-[3.15rem]"
               >
                 {PROFILE.heroHeadline}
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                {PROFILE.heroLead}
-              </p>
+              <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                {PROFILE.heroIntroParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10">
+            <div className="mt-7 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => onNavigate('/experience')}
@@ -92,7 +94,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
                   Team Leader – Compliance &amp; Out-of-Hours Operations · QX Global Group
                 </p>
                 <p className="mt-2 font-mono text-xs text-slate-400">
-                  Credentially · Power Query · Power Pivot · Excel Dashboards
+                  Operations · Compliance · Power Query · Power Pivot · Excel Dashboards
                 </p>
               </div>
             </div>
@@ -102,28 +104,28 @@ export function HomeView({ onNavigate }: HomeViewProps) {
         {/* Full-Width 4-Column Quantitative Proof Strip */}
         <div
           aria-label="Key operational metrics"
-          className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-slate-800/90 bg-slate-800/70 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-slate-800/90 bg-slate-800/70 sm:grid-cols-2 lg:grid-cols-4"
         >
           {KEY_METRICS.map((metric) => (
             <div key={metric.label} className="bg-[#0B1222] px-6 py-6">
-              <p className="font-mono text-3xl font-medium tracking-tight text-sky-400 tabular-nums">
+              <p className="font-mono text-2xl font-medium tracking-tight text-sky-400 tabular-nums whitespace-nowrap xl:text-[1.65rem]">
                 {metric.value}
               </p>
               <p className="mt-2 text-sm font-semibold text-slate-100">{metric.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">{metric.context}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{metric.context}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Highlighted Experience Domains */}
+      {/* Core Professional Experience Disciplines */}
       <section aria-labelledby="pillars-heading" className="border-t border-slate-800/80 pt-16">
         <div className="max-w-3xl space-y-3">
           <h2 id="pillars-heading" className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
-            Core experience across four disciplines
+            Core professional experience disciplines
           </h2>
           <p className="text-base leading-relaxed text-slate-400">
-            Proven delivery across customer support, client communications, operations, and compliance—targeting Operations, Business Operations, Process Improvement, and Compliance Operations roles.
+            Transferable operations, team leadership, reporting automation, compliance governance, and stakeholder coordination built across multiple industries.
           </p>
         </div>
 
@@ -152,22 +154,25 @@ export function HomeView({ onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* Featured Build: Veloce Compliance */}
+      {/* Featured Project: Veloce Compliance */}
       <section aria-labelledby="veloce-home-heading" className="border-t border-slate-800/80 pt-16">
         <div className="rounded-2xl border border-slate-800/90 bg-[#0D1526] p-7 sm:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="space-y-4 lg:col-span-7">
               <p className="font-mono text-xs text-sky-400">
-                Featured Automation Tool · {VELOCE_PROJECT.year} · Built for Team Members to Top Management
+                Featured Project · {VELOCE_PROJECT.classification}
               </p>
               <h2
                 id="veloce-home-heading"
                 className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl"
               >
-                {VELOCE_PROJECT.name} — {VELOCE_PROJECT.tagline}
+                {VELOCE_PROJECT.title}
               </h2>
-              <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                {VELOCE_PROJECT.summary}
+              <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
+                {VELOCE_PROJECT.subtitle}
+              </p>
+              <p className="text-sm leading-relaxed text-slate-400">
+                {VELOCE_PROJECT.businessValue}
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -176,7 +181,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
                   onClick={() => onNavigate('/projects')}
                   className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-150 hover:bg-sky-400 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Explore Specifications &amp; Benefits</span>
+                  <span>View Project Details</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
@@ -185,7 +190,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
                   rel="noreferrer"
                   className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-100 transition-colors duration-150 hover:border-slate-500 hover:bg-slate-800/70 whitespace-nowrap shrink-0"
                 >
-                  <span>Open Live Tool</span>
+                  <span>Open Reference Prototype</span>
                   <ExternalLink className="h-4 w-4 text-sky-400" aria-hidden="true" />
                 </a>
               </div>
@@ -193,20 +198,28 @@ export function HomeView({ onNavigate }: HomeViewProps) {
 
             <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-slate-800/80 bg-slate-800/60 sm:grid-cols-2 lg:col-span-5">
               <div className="bg-[#09101E] p-5">
-                <p className="font-mono text-lg font-medium text-sky-400 tabular-nums">7 Modules</p>
-                <p className="mt-1 text-xs text-slate-400">WoW KPIs, Docs, Packages, Chasing &amp; DBS</p>
+                <p className="font-mono text-base font-medium text-sky-400">Follow-up Lists</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  Applies client criteria to uploaded spreadsheets to identify clinicians needing follow-up.
+                </p>
               </div>
               <div className="bg-[#09101E] p-5">
-                <p className="font-mono text-lg font-medium text-sky-400 tabular-nums">7-Slide PPTX</p>
-                <p className="mt-1 text-xs text-slate-400">Board-ready decks &amp; AES-256 CSV exports</p>
+                <p className="font-mono text-base font-medium text-sky-400">Call Tracking</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  Marks completed calls and downloads updated records for spreadsheet merging.
+                </p>
               </div>
               <div className="bg-[#09101E] p-5">
-                <p className="font-mono text-lg font-medium text-sky-400 tabular-nums">4 Org Levels</p>
-                <p className="mt-1 text-xs text-slate-400">Officers, Team Leads, Managers &amp; Execs</p>
+                <p className="font-mono text-base font-medium text-sky-400">Weekly Comparison</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  Compares weekly compliance reports to identify percentage changes and causes.
+                </p>
               </div>
               <div className="bg-[#09101E] p-5">
-                <p className="font-mono text-lg font-medium text-sky-400 tabular-nums">100% Local</p>
-                <p className="mt-1 text-xs text-slate-400">On-device PIN lock &amp; offline desktop app</p>
+                <p className="font-mono text-base font-medium text-sky-400">Local Desktop</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  Internal desktop productivity tool with operational data stored locally.
+                </p>
               </div>
             </div>
           </div>
@@ -221,7 +234,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               Career trajectory across UK &amp; India operations
             </h2>
             <p className="text-base text-slate-400">
-              Five progressive roles spanning retail supervision, financial compliance audits, healthcare recruitment, and operations leadership.
+              Five progressive roles spanning business operations, compliance audits, customer service, recruitment, and retail supervision.
             </p>
           </div>
 
@@ -267,7 +280,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
             onClick={() => onNavigate('/about')}
             className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sky-400 transition-colors duration-150 hover:text-sky-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>View all 20 core skills</span>
+            <span>View skills &amp; target roles</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>

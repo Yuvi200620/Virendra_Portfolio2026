@@ -6,16 +6,19 @@ import {
   EDUCATION,
   LANGUAGES,
   PROFILE,
+  TARGET_ROLES,
   type CompetencyCategory,
 } from '../data/portfolioData';
 import { filterCompetencies } from '../utils/portfolioLogic';
 
 const COMPETENCY_TABS: { id: CompetencyCategory; label: string }[] = [
-  { id: 'all', label: 'All (20)' },
-  { id: 'operations-client', label: 'Operations & Client' },
-  { id: 'compliance-governance', label: 'Compliance & Audit' },
-  { id: 'analytics-tools', label: 'Analytics & Tools' },
-  { id: 'leadership-process', label: 'Leadership & Process' },
+  { id: 'all', label: `All (${COMPETENCIES.length})` },
+  { id: 'operations-leadership', label: 'A. Operations & Leadership' },
+  { id: 'compliance-audit', label: 'B. Compliance & Audit' },
+  { id: 'process-improvement', label: 'C. Process Improvement' },
+  { id: 'reporting-data', label: 'D. Reporting & Data Analysis' },
+  { id: 'tools-technology', label: 'E. Tools & Technology' },
+  { id: 'communication-stakeholder', label: 'F. Communication & Stakeholder Management' },
 ];
 
 export function AboutView() {
@@ -28,31 +31,30 @@ export function AboutView() {
 
   return (
     <div className="space-y-16 pb-24 pt-12 md:pt-16">
-      {/* Intro & Summary */}
+      {/* Intro & Operations Profile */}
       <section aria-labelledby="about-heading" className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
-          <p className="text-sm font-medium text-sky-400">Profile &amp; Capabilities</p>
+          <p className="text-sm font-medium text-sky-400">About Virendra Basiya</p>
           <h1
             id="about-heading"
             className="text-3xl font-bold tracking-tight text-slate-50 sm:text-5xl"
           >
-            Built on accuracy, timeline discipline, and clear reporting
+            People leadership paired with structured business processes
           </h1>
           <p className="font-serif text-lg italic text-slate-300">
-            &ldquo;Processes work best when they protect compliance without slowing down the teams relying on them.&rdquo;
+            &ldquo;Using data validation, Excel reporting, and practical operational tools to make daily execution clearer and more reliable.&rdquo;
           </p>
         </div>
 
         <div className="space-y-5 text-base leading-relaxed text-slate-300 lg:col-span-7">
-          <p>{PROFILE.professionalSummary}</p>
           <p>
-            Beginning on the front line of UK retail operations at Sainsbury&apos;s PLC and regulated branch finance at The Money Shop built a foundation in daily cash reconciliations, six-monthly security audits, and customer service. Moving into UK healthcare compliance and operations leadership at QX Global Group expanded that discipline into Credentially governance, backlog recovery (raising working-clinician compliance from 15% to 80% in two months), system migration coordination, and Power Pivot management reporting.
+            I am an experienced operations, compliance, and process improvement professional with 15+ years across team leadership, audit support, customer service, and operational reporting. Across UK healthcare operations, regulated financial services, recruitment, and front-line retail supervision, my focus has consistently been connecting day-to-day people management with dependable business processes.
+          </p>
+          <p>
+            Rather than relying on manual spreadsheet checks, I use data validation, structured workflows, and practical reporting technology to improve business operations—building automated Excel productivity trackers, Power Query transformations, Power Pivot data models, XLOOKUP checks, and Pivot Table dashboards, supported by foundational Power BI knowledge and clear stakeholder communication.
           </p>
           <div className="space-y-3 border-t border-slate-800/90 pt-5 text-sm text-slate-300">
-            <p className="font-semibold text-slate-100">Highlighted Experience Areas</p>
-            <p className="font-mono text-xs text-sky-400">
-              Customer Support · Client Communications · Operations · Compliance
-            </p>
+            <p className="font-semibold text-slate-100">Transferable Cross-Industry Positioning</p>
             <p className="text-slate-300">{PROFILE.targetOpportunityNote}</p>
             <div className="pt-2">
               <a
@@ -68,21 +70,51 @@ export function AboutView() {
         </div>
       </section>
 
-      {/* Interactive Core Skills Matrix */}
+      {/* Target Career Opportunities */}
+      <section
+        aria-labelledby="target-roles-heading"
+        className="space-y-6 border-t border-slate-800/80 pt-14"
+      >
+        <div className="max-w-3xl space-y-2">
+          <p className="font-mono text-xs text-sky-400">Career Direction · Cross-Industry</p>
+          <h2 id="target-roles-heading" className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
+            Target career opportunities
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-400">
+            My experience in KPI/SLA management, team supervision, compliance monitoring, audit readiness, and MIS reporting transfers directly across industries—not limited to healthcare recruitment.
+          </p>
+        </div>
+
+        <div
+          data-testid="target-roles-grid"
+          className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-800/70 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {TARGET_ROLES.map((roleTitle, idx) => (
+            <div key={roleTitle} className="bg-[#0D1526] px-6 py-5">
+              <p className="font-mono text-xs text-sky-400 tabular-nums">
+                {String(idx + 1).padStart(2, '0')}.
+              </p>
+              <p className="mt-1.5 text-sm font-semibold text-slate-100">{roleTitle}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Interactive 6-Category Skills Matrix */}
       <section aria-labelledby="competencies-heading" className="space-y-6 border-t border-slate-800/80 pt-14">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="space-y-4">
           <div className="space-y-2">
             <h2 id="competencies-heading" className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
-              Core skills
+              Core skills &amp; proficiency levels
             </h2>
             <p className="text-sm text-slate-400">
-              20 operational, compliance, process improvement, reporting, and leadership skills from my Operations CV.
+              Organised across six core categories with clear distinction between applied/advanced operational strengths and foundational skills.
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Filter core competencies by area"
+            aria-label="Filter skills by category"
             className="flex flex-wrap items-center gap-1 rounded-xl border border-slate-800/90 bg-[#0D1526] p-1"
           >
             {COMPETENCY_TABS.map((tab) => {
@@ -112,7 +144,16 @@ export function AboutView() {
         >
           {visibleCompetencies.map((comp) => (
             <article key={comp.name} className="bg-[#0D1526] p-6">
-              <p className="font-mono text-[11px] text-sky-400">{comp.categoryLabel}</p>
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                <span className="text-sky-400">{comp.categoryLabel}</span>
+                <span
+                  className={
+                    comp.proficiency === 'Foundational' ? 'text-slate-400' : 'text-slate-300'
+                  }
+                >
+                  {comp.proficiency}
+                </span>
+              </div>
               <h3 className="mt-2 text-base font-semibold text-slate-50">{comp.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">{comp.detail}</p>
             </article>

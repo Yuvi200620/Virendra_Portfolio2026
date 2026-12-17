@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { COMPETENCIES, EXPERIENCES } from '../data/portfolioData';
+import { COMPETENCIES, CORE_CV_SKILLS, EXPERIENCES, TARGET_ROLES } from '../data/portfolioData';
 import {
-  buildMailtoInquiryUrl,
   filterCompetencies,
   filterExperiences,
+  formatInquirySummaryNote,
   formatPlainTextResume,
   normalizeRoute,
   validateInquiryForm,
@@ -38,12 +38,23 @@ test('filterExperiences filters by domain and keyword search accurately', () => 
   assert.equal(filterExperiences(EXPERIENCES, 'all', 'nonexistent-keyword-xyz').length, 0);
 });
 
-test('filterCompetencies returns all 20 CV core skills or filters by category', () => {
-  assert.equal(filterCompetencies(COMPETENCIES, 'all').length, 20);
-  const analytics = filterCompetencies(COMPETENCIES, 'analytics-tools');
-  assert.equal(analytics.length, 9);
-  assert.ok(analytics.some((item) => item.name === 'Power Pivot'));
-  assert.ok(analytics.some((item) => item.name === 'Power BI (Foundational)'));
+test('filterCompetencies covers all 6 skill categories and distinguishes foundational skills', () => {
+  assert.equal(filterCompetencies(COMPETENCIES, 'all').length, 24);
+  assert.equal(filterCompetencies(COMPETENCIES, 'operations-leadership').length, 4);
+  assert.equal(filterCompetencies(COMPETENCIES, 'compliance-audit').length, 4);
+  assert.equal(filterCompetencies(COMPETENCIES, 'process-improvement').length, 3);
+  assert.equal(filterCompetencies(COMPETENCIES, 'reporting-data').length, 7);
+  assert.equal(filterCompetencies(COMPETENCIES, 'tools-technology').length, 3);
+  assert.equal(filterCompetencies(COMPETENCIES, 'communication-stakeholder').length, 3);
+
+  const powerBi = COMPETENCIES.find((item) => item.name === 'Power BI');
+  assert.equal(powerBi?.proficiency, 'Foundational');
+
+  const genAi = COMPETENCIES.find((item) => item.name === 'Generative AI & LLM Workflows');
+  assert.equal(genAi?.proficiency, 'Foundational');
+
+  assert.equal(CORE_CV_SKILLS.length, 20);
+  assert.equal(TARGET_ROLES.length, 9);
 });
 
 test('validateInquiryForm rejects invalid input and accepts complete messages', () => {
@@ -51,7 +62,7 @@ test('validateInquiryForm rejects invalid input and accepts complete messages', 
     name: '',
     email: 'invalid-email',
     organization: '',
-    topic: 'Role Opportunity',
+    topic: 'Business Operations & Operations Management',
     message: 'Too short',
   });
   assert.equal(emptyResult.valid, false);
@@ -63,23 +74,23 @@ test('validateInquiryForm rejects invalid input and accepts complete messages', 
     name: 'Amina Hassan',
     email: 'amina@company.example.com',
     organization: 'Operations Team',
-    topic: 'Role Opportunity',
+    topic: 'Business Operations & Operations Management',
     message: 'We would like to schedule a conversation regarding the Business Operations role.',
   });
   assert.equal(validResult.valid, true);
   assert.deepEqual(validResult.errors, {});
 });
 
-test('buildMailtoInquiryUrl and formatPlainTextResume match attached Operations CV PDF details', () => {
-  const mailto = buildMailtoInquiryUrl({
+test('formatInquirySummaryNote and formatPlainTextResume keep raw personal email protected', () => {
+  const summaryNote = formatInquirySummaryNote({
     name: 'Amina Hassan',
     email: 'amina@company.example.com',
     organization: 'Operations Team',
-    topic: 'Role Opportunity',
+    topic: 'Business Operations & Operations Management',
     message: 'Looking forward to discussing operations, compliance, and process improvement.',
   });
-  assert.ok(mailto.startsWith('mailto:vhbasiya1217@gmail.com?subject='));
-  assert.ok(mailto.includes('Operations'));
+  assert.ok(summaryNote.includes('Amina Hassan'));
+  assert.ok(!summaryNote.includes('vhbasiya1217@gmail.com'));
 
   const plainResume = formatPlainTextResume();
   assert.ok(plainResume.includes('VIRENDRA BASIYA'));
@@ -92,5 +103,5 @@ test('buildMailtoInquiryUrl and formatPlainTextResume match attached Operations 
   assert.ok(
     plainResume.includes('MS Power BI Desktop for Business Intelligence, Maven Analytics (Udemy) | 2025')
   );
-  assert.ok(plainResume.includes('+91 9558173385'));
+  assert.ok(!plainResume.includes('vhbasiya1217@gmail.com'));
 });

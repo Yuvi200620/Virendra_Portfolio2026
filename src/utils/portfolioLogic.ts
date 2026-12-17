@@ -1,6 +1,6 @@
 import {
-  COMPETENCIES,
   CERTIFICATIONS,
+  CORE_CV_SKILLS,
   EDUCATION,
   EXPERIENCES,
   LANGUAGES,
@@ -104,30 +104,29 @@ export function validateInquiryForm(values: InquiryFormValues): InquiryValidatio
   };
 }
 
-export function buildMailtoInquiryUrl(values: InquiryFormValues): string {
-  const subject = `[Portfolio Inquiry] ${values.topic} — ${values.name.trim()}`;
+export function formatInquirySummaryNote(values: InquiryFormValues): string {
   const lines = [
-    `Name: ${values.name.trim()}`,
-    `Email: ${values.email.trim()}`,
-    values.organization.trim() ? `Organization / Role: ${values.organization.trim()}` : null,
+    `To: Virendra Basiya (via Portfolio)`,
+    `From: ${values.name.trim()} <${values.email.trim()}>`,
+    values.organization.trim() ? `Organization / Team: ${values.organization.trim()}` : null,
     `Topic: ${values.topic}`,
     '',
     values.message.trim(),
   ].filter((line): line is string => line !== null);
 
-  return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  return lines.join('\n');
 }
 
 export function formatPlainTextResume(): string {
   const sections: string[] = [
     PROFILE.fullName.toUpperCase(),
-    `${PROFILE.location} | ${PROFILE.phoneDisplay} | ${PROFILE.email} | ${PROFILE.linkedinDisplay}`,
+    `${PROFILE.location} | ${PROFILE.linkedinDisplay} | Direct contact details in official PDF CV`,
     '',
     'PROFESSIONAL SUMMARY',
     PROFILE.professionalSummary,
     '',
     'CORE SKILLS',
-    COMPETENCIES.map((c) => c.name).join(' | '),
+    CORE_CV_SKILLS.join(' | '),
     '',
     'PROFESSIONAL EXPERIENCE',
     ...EXPERIENCES.flatMap((exp) => [

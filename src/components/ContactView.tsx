@@ -1,8 +1,17 @@
-import { useState } from 'react';
-import { Check, Copy, ExternalLink, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { useRef, useState } from 'react';
+import {
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  MailCheck,
+  MapPin,
+  Send,
+  ShieldCheck,
+} from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import {
-  buildMailtoInquiryUrl,
+  formatInquirySummaryNote,
   validateInquiryForm,
   type InquiryFormValues,
 } from '../utils/portfolioLogic';
@@ -11,38 +20,44 @@ const INITIAL_FORM: InquiryFormValues = {
   name: '',
   email: '',
   organization: '',
-  topic: 'Operations & Business Operations Role',
+  topic: 'Business Operations & Operations Management',
   message: '',
 };
 
 const TOPIC_OPTIONS = [
-  'Operations & Business Operations Role',
-  'Process Improvement & Compliance Operations',
-  'Team Leadership & Audit Support',
-  'Customer Support & Stakeholder Communication',
-  'Excel / Power Pivot Reporting',
+  'Business Operations & Operations Management',
+  'Process Improvement & Process Excellence',
+  'Compliance Operations & Audit Support',
+  'MIS and Reporting Analyst Role',
+  'Team Leadership & Stakeholder Management',
 ];
 
 export function ContactView() {
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [copiedNote, setCopiedNote] = useState(false);
   const [formValues, setFormValues] = useState<InquiryFormValues>(INITIAL_FORM);
+  const [honeypot, setHoneypot] = useState('');
   const [formErrors, setFormErrors] = useState<Partial<Record<keyof InquiryFormValues, string>>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const [submittedValues, setSubmittedValues] = useState<InquiryFormValues | null>(null);
+  const [confirmationMessage, setConfirmationMessage] = useState<string>('');
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handleCopy = async (key: string, text: string) => {
+  const handleCopyNote = async (values: InquiryFormValues) => {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(formatInquirySummaryNote(values));
     } catch {
       // Fallback when clipboard permission is unavailable in headless environments
     }
-    setCopiedKey(key);
-    window.setTimeout(() => {
-      setCopiedKey((current) => (current === key ? null : current));
-    }, 2000);
+    setCopiedNote(true);
+    window.setTimeout(() => setCopiedNote(false), 2000);
   };
 
   const handleFieldChange = (field: keyof InquiryFormValues, value: string) => {
     setFormValues((prev) => ({ ...prev, [field]: value }));
+    if (serverError) {
+      setServerError(null);
+    }
     if (formErrors[field]) {
       setFormErrors((prev) => {
         const next = { ...prev };
@@ -52,8 +67,10 @@ export function ContactView() {
     }
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setServerError(null);
+
     const validation = validateInquiryForm(formValues);
     if (!validation.valid) {
       setFormErrors(validation.errors);
@@ -61,13 +78,58 @@ export function ContactView() {
     }
 
     setFormErrors({});
-    setSubmittedValues({ ...formValues });
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...formValues,
+          website: honeypot,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+        errors?: Partial<Record<keyof InquiryFormValues, string>>;
+      };
+
+      if (!response.ok || !data.ok) {
+        if (data.errors) {
+          setFormErrors(data.errors);
+        }
+        setServerError(
+          data.error ||
+            'Unable to send the inquiry right now. Please connect on LinkedIn or download the official CV PDF.'
+        );
+        return;
+      }
+
+      setSubmittedValues({ ...formValues });
+      setConfirmationMessage(
+        data.message || 'Your message has been delivered privately to Virendra.'
+      );
+    } catch {
+      setServerError(
+        'Network error while sending your message. Please try again or reach out via LinkedIn.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResetForm = () => {
     setFormValues(INITIAL_FORM);
+    setHoneypot('');
     setFormErrors({});
+    setServerError(null);
     setSubmittedValues(null);
+    setConfirmationMessage('');
   };
 
   return (
@@ -81,80 +143,36 @@ export function ContactView() {
           Let&apos;s connect
         </h1>
         <p className="text-base leading-relaxed text-slate-300">
-          Open to discussing Operations, Business Operations, Process Improvement, and Compliance Operations roles—as well as customer support, client communications, audit support, and Excel-based reporting.
+          Open to discussing Business Operations, Operations Management, Process Improvement, Compliance Operations, and MIS/Reporting roles across industries—as well as team leadership, stakeholder management, audit coordination, and Excel-based reporting.
         </p>
       </section>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        {/* Direct Channels */}
+        {/* Protected Channels */}
         <section aria-label="Direct contact channels" className="space-y-4 lg:col-span-5">
           <div className="rounded-xl border border-slate-800/90 bg-[#0D1526] p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <p className="flex items-center gap-2 text-xs font-medium text-slate-400">
-                  <Mail className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-                  <span>Email</span>
+                  <ShieldCheck className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                  <span>Protected Direct Email</span>
                 </p>
-                <a
-                  href={PROFILE.emailHref}
-                  className="mt-2 block truncate text-base font-semibold text-slate-100 hover:text-sky-400 transition-colors"
-                >
-                  {PROFILE.email}
-                </a>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleCopy('email', PROFILE.email)}
-                aria-label="Copy email address"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {copiedKey === 'email' ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-800/90 bg-[#0D1526] p-6">
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <p className="flex items-center gap-2 text-xs font-medium text-slate-400">
-                  <Phone className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-                  <span>Phone</span>
+                <p className="mt-2 text-sm font-semibold text-slate-100">
+                  Private Server-Backed Contact Form
                 </p>
-                <a
-                  href={PROFILE.phoneHref}
-                  className="mt-2 block font-mono text-base font-medium text-slate-100 tabular-nums hover:text-sky-400 transition-colors"
-                >
-                  {PROFILE.phoneDisplay}
-                </a>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  To protect against automated spam, email addresses are hidden from public HTML and delivered securely via the inquiry form.
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => handleCopy('phone', PROFILE.phoneDisplay)}
-                aria-label="Copy phone number"
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {copiedKey === 'phone' ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
+              {!submittedValues && (
+                <button
+                  type="button"
+                  onClick={() => nameInputRef.current?.focus()}
+                  className="inline-flex min-h-10 items-center rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Write Message
+                </button>
+              )}
             </div>
           </div>
 
@@ -187,6 +205,29 @@ export function ContactView() {
           </div>
 
           <div className="rounded-xl border border-slate-800/90 bg-[#0D1526] p-6">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="flex items-center gap-2 text-xs font-medium text-slate-400">
+                  <Download className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                  <span>Direct Details for Recruiters</span>
+                </p>
+                <p className="mt-2 text-sm font-semibold text-slate-100">Official Operations CV (PDF)</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  Download the PDF resume for direct phone and email contact details.
+                </p>
+              </div>
+              <a
+                href={PROFILE.cvPdfPath}
+                download={PROFILE.cvDownloadFilename}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-200 transition-colors duration-150 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0"
+              >
+                <Download className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                <span>Download CV</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-800/90 bg-[#0D1526] p-6">
             <p className="flex items-center gap-2 text-xs font-medium text-slate-400">
               <MapPin className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
               <span>Location</span>
@@ -198,7 +239,7 @@ export function ContactView() {
           </div>
         </section>
 
-        {/* Validated Direct Message Composer */}
+        {/* Server-Backed Private Inquiry Form */}
         <section
           aria-labelledby="inquiry-form-heading"
           className="rounded-2xl border border-slate-800/90 bg-[#0D1526] p-7 sm:p-8 lg:col-span-7"
@@ -207,16 +248,18 @@ export function ContactView() {
             Send a message
           </h2>
           <p className="mt-1.5 text-sm text-slate-400">
-            Compose a structured inquiry below to prepare a direct email or copy a formatted note.
+            Messages submitted below are forwarded directly via the server without exposing Virendra&apos;s personal email address on the page.
           </p>
 
           {submittedValues ? (
             <div data-testid="inquiry-confirmation" className="mt-6 space-y-6">
               <div className="rounded-xl border border-sky-500/30 bg-[#091324] p-5">
-                <p className="text-sm font-semibold text-sky-400">Inquiry ready to send</p>
-                <p className="mt-1 text-sm text-slate-300">
-                  Thank you, {submittedValues.name}. Your message regarding{' '}
-                  <span className="font-medium text-slate-100">{submittedValues.topic}</span> is formatted and ready.
+                <p className="flex items-center gap-2 text-sm font-semibold text-sky-400">
+                  <MailCheck className="h-4 w-4" aria-hidden="true" />
+                  <span>Inquiry sent securely</span>
+                </p>
+                <p className="mt-1.5 text-sm text-slate-300">
+                  Thank you, {submittedValues.name}. {confirmationMessage}
                 </p>
 
                 <dl className="mt-4 space-y-2 border-t border-slate-800 pt-4 text-xs text-slate-300">
@@ -232,6 +275,10 @@ export function ContactView() {
                       <dd className="text-right text-slate-100">{submittedValues.organization}</dd>
                     </div>
                   )}
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-slate-400">Topic</dt>
+                    <dd className="text-right text-slate-100">{submittedValues.topic}</dd>
+                  </div>
                   <div className="pt-2">
                     <dt className="text-slate-400">Message</dt>
                     <dd className="mt-1 whitespace-pre-wrap text-sm text-slate-200">
@@ -242,33 +289,20 @@ export function ContactView() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={buildMailtoInquiryUrl(submittedValues)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-150 hover:bg-sky-400 whitespace-nowrap shrink-0"
-                >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Open in Email App</span>
-                </a>
-
                 <button
                   type="button"
-                  onClick={() =>
-                    handleCopy(
-                      'inquiry-body',
-                      `To: ${PROFILE.email}\nSubject: ${submittedValues.topic} — ${submittedValues.name}\n\n${submittedValues.message}`
-                    )
-                  }
+                  onClick={() => handleCopyNote(submittedValues)}
                   className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors duration-150 hover:border-slate-500 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {copiedKey === 'inquiry-body' ? (
+                  {copiedNote ? (
                     <>
                       <Check className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                      <span>Copied Note</span>
+                      <span>Copied Summary</span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-4 w-4" aria-hidden="true" />
-                      <span>Copy Formatted Note</span>
+                      <span>Copy Summary</span>
                     </>
                   )}
                 </button>
@@ -284,12 +318,27 @@ export function ContactView() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+              {/* Spam honeypot field — invisible to real visitors */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="contact-website">Leave this field blank</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300">
                     Your name <span className="text-sky-400">*</span>
                   </label>
                   <input
+                    ref={nameInputRef}
                     id="contact-name"
                     name="name"
                     type="text"
@@ -310,7 +359,7 @@ export function ContactView() {
 
                 <div>
                   <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300">
-                    Email address <span className="text-sky-400">*</span>
+                    Your email address <span className="text-sky-400">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -391,13 +440,43 @@ export function ContactView() {
                 )}
               </div>
 
+              {serverError && (
+                <div
+                  data-testid="inquiry-error"
+                  role="alert"
+                  className="space-y-3 rounded-xl border border-rose-500/40 bg-rose-950/30 p-4 text-xs leading-relaxed text-rose-200"
+                >
+                  <p>{serverError}</p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={PROFILE.linkedinHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 font-semibold text-sky-400 hover:text-sky-300"
+                    >
+                      <span>Message on LinkedIn</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={PROFILE.cvPdfPath}
+                      download={PROFILE.cvDownloadFilename}
+                      className="inline-flex items-center gap-1.5 font-semibold text-sky-400 hover:text-sky-300"
+                    >
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Download Official CV (PDF)</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+
               <div className="pt-1">
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-500 px-6 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-150 hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 whitespace-nowrap shrink-0 cursor-pointer"
+                  disabled={isSubmitting}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-500 px-6 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-150 hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Prepare Inquiry</span>
+                  <span>{isSubmitting ? 'Sending Inquiry...' : 'Send Inquiry'}</span>
                 </button>
               </div>
             </form>

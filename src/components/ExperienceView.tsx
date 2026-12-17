@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { RotateCcw, Search } from 'lucide-react';
 import {
   EXPERIENCES,
+  PROCESS_IMPROVEMENT_CAPABILITIES,
   REPORTING_CASE_STUDY,
   type ExperienceDomain,
 } from '../data/portfolioData';
@@ -39,10 +40,10 @@ export function ExperienceView() {
           id="experience-heading"
           className="text-3xl font-bold tracking-tight text-slate-50 sm:text-5xl"
         >
-          15+ years of operational discipline &amp; compliance leadership
+          15+ years of operations, compliance &amp; process improvement leadership
         </h1>
         <p className="text-base leading-relaxed text-slate-300">
-          Hands-on ownership across clinician document verification, SLA and KPI governance, automated management reporting, regulatory audits, and front-line team supervision.
+          Transferable experience across operations management, compliance documentation, audit coordination, customer service, Excel-based reporting automation, and team leadership across healthcare, financial services, recruitment, and retail.
         </p>
       </section>
 
@@ -87,7 +88,7 @@ export function ExperienceView() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Credentially, Power Pivot, SLA..."
+              placeholder="Search Power Pivot, SLA, Audit, SOP..."
               className="h-11 w-full rounded-xl border border-slate-800 bg-[#0D1526] pl-10 pr-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
             />
           </div>
@@ -118,7 +119,7 @@ export function ExperienceView() {
         >
           <p className="text-base font-semibold text-slate-100">No matching experience records</p>
           <p className="mt-2 text-sm text-slate-400">
-            No roles matched &ldquo;{searchQuery}&rdquo; in the selected category. Try a keyword like Credentially, Power Pivot, SLA, or Audit.
+            No roles matched &ldquo;{searchQuery}&rdquo; in the selected category. Try a keyword like Power Pivot, SLA, Audit, or Credentially.
           </p>
           <button
             type="button"
@@ -214,6 +215,34 @@ export function ExperienceView() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* General Process Improvement Experience */}
+      <section aria-labelledby="process-improvement-exp-heading" className="space-y-6 pt-4">
+        <div className="max-w-3xl space-y-2">
+          <p className="font-mono text-xs text-sky-400">Cross-Industry Process Improvement</p>
+          <h2
+            id="process-improvement-exp-heading"
+            className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl"
+          >
+            Process improvement &amp; MIS reporting experience
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-400">
+            Practical process and reporting improvements delivered internally across day-to-day operations—focused on reducing repetitive manual work, validating operational information, and improving KPI visibility for teams and managers.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-800/70 md:grid-cols-2">
+          {PROCESS_IMPROVEMENT_CAPABILITIES.map((cap, idx) => (
+            <div key={cap.title} className="bg-[#0D1526] p-5">
+              <p className="font-mono text-xs text-sky-400 tabular-nums">
+                {String(idx + 1).padStart(2, '0')}.
+              </p>
+              <h3 className="mt-1.5 text-sm font-semibold text-slate-100">{cap.title}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">{cap.detail}</p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

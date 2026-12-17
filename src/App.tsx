@@ -16,10 +16,10 @@ import { PROFILE, type RoutePath } from './data/portfolioData';
 import { normalizeRoute } from './utils/portfolioLogic';
 
 const ROUTE_TITLES: Record<RoutePath, string> = {
-  '/': `${PROFILE.fullName} — Operations, Compliance & Client Services Leader`,
+  '/': `${PROFILE.fullName} — Business Operations, Process Improvement & Compliance`,
   '/experience': `Experience — ${PROFILE.fullName}`,
-  '/projects': `Veloce Compliance & Projects — ${PROFILE.fullName}`,
-  '/about': `About & Competencies — ${PROFILE.fullName}`,
+  '/projects': `Veloce Compliance & Process Improvement — ${PROFILE.fullName}`,
+  '/about': `About, Skills & Target Roles — ${PROFILE.fullName}`,
   '/contact': `Contact — ${PROFILE.fullName}`,
 };
 
